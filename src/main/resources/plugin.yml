@@ -1,0 +1,13 @@
+name: PlayerTracker
+version: '${project.version}'
+main: zvezdo4et.playertracker.PlayerTracker
+api-version: '1.16'
+commands:
+  tracker:
+    description: Перезагрузка плагина
+    usage: /tracker reload
+    permission: playertracker.admin
+  invhist:
+    description: Просмотр истории инвентарей игрока
+    usage: /invhist <nickname>
+    permission: playertracker.invhist.moder

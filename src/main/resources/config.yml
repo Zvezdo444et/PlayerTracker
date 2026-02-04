@@ -1,0 +1,14 @@
+enable-join-logs: true
+enable-quit-logs: true
+enable-cmd-logs: true
+enable-teleport-logs: true
+enable-save-inventory: false
+use-moscow-format: true
+
+ignore-commands:
+  - "/list"
+  #- "/spawn"
+  #- "/home"
+
+ignore-teleport-cause:
+  - "UNKNOWN"
