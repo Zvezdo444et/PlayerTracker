@@ -23,7 +23,6 @@ public class LogManager {
     }
 
     public void logJoin(String nickname, String ip) {
-        // 1. Форматируем время
         String time = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
         boolean isEnabled = plugin.getConfig().getBoolean("use-moscow-format", true);
         if (isEnabled) {
@@ -31,7 +30,7 @@ public class LogManager {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             time = nowMSK.format(formatter);
         }
-        // 2. Получаем строку из message.yml и заменяем {time} и {player}
+
         String format = plugin.getMessages().getString("join-log-format", "[JOIN] [{time}] {player} [{ip}]");
         String logEntry = format.replace("{time}", time).replace("{player}", nickname).replace("{ip}", ip);
 
@@ -45,7 +44,6 @@ public class LogManager {
             bw.newLine();
 
         } catch (IOException e) {
-            // Получаем текст ошибки из конфига
             String errorFormat = plugin.getMessages().getString("error-write-log", "[JOIN ERROR] {player} {error}");
             String errorMessage = errorFormat.replace("{player}", nickname).replace("{error}", e.getMessage());
 
@@ -61,7 +59,6 @@ public class LogManager {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             time = nowMSK.format(formatter);
         }
-        // 2. Получаем строку из message.yml и заменяем {time} и {player}
         String format = plugin.getMessages().getString("quit-log-format", "[QUIT] [{time}] {player} [{ip}]");
         String logEntry = format.replace("{time}", time).replace("{player}", nickname).replace("{ip}", ip);
 
@@ -75,7 +72,6 @@ public class LogManager {
             bw.newLine();
 
         } catch (IOException e) {
-            // Получаем текст ошибки из конфига
             String errorFormat = plugin.getMessages().getString("error-write-log", "[QUIT ERROR] {player} {error}");
             String errorMessage = errorFormat.replace("{player}", nickname).replace("{error}", e.getMessage());
 
@@ -105,7 +101,6 @@ public class LogManager {
             bw.newLine();
 
         } catch (IOException e) {
-            // Получаем текст ошибки из конфига
             String errorFormat = plugin.getMessages().getString("error-write-log", "[COMMAND ERROR] {player} {error}");
             String errorMessage = errorFormat.replace("{player}", nickname).replace("{error}", e.getMessage());
 

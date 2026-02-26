@@ -1,3 +1,27 @@
+######################################################
+#                                                    #
+#                                                    #
+#                Database config                     #
+#                                                    #
+#                                                    #
+######################################################
+
+database:
+  storage-type: "sqlite" # sqlite, mysql, mariadb, postgresql
+  hostname: "127.0.0.1:3306"
+  user: "user"
+  password: "password"
+  database: "playertracker"
+  connection-parameters: "?autoReconnect=true&useSSL=false"
+
+######################################################
+#                                                    #
+#                                                    #
+#                   Logs config                      #
+#                                                    #
+#                                                    #
+######################################################
+
 enable-join-logs: true
 enable-quit-logs: true
 enable-cmd-logs: true
@@ -12,3 +36,63 @@ ignore-commands:
 
 ignore-teleport-cause:
   - "UNKNOWN"
+
+######################################################
+#                                                    #
+#                                                    #
+#                  Stats config                      #
+#                                                    #
+#                                                    #
+######################################################
+
+enable-stats: true
+enable-death-stats: true
+enable-kill-stats: true
+player-kill-cooldown: 30
+enable-mob-kill-stats: true
+enable-block-break-stats: true
+enable-block-place-stats: true
+enable-craft-item-stats: true
+enable-item-break-stats: true
+enable-pickup-item-stats: true
+enable-used-item-stats: true
+enable-potion-use-stats: true
+enable-plow-stats: true
+enable-grass-path-stats: true
+enable-planted-stats: true
+
+tracked-blocks:
+  - obsidian
+  - dirt
+
+tracked-blocks-place:
+  - ALL
+
+tracked-mobs:
+  - zombie
+  - skeleton
+
+tracked-craft-items:
+  - crafting_table
+
+tracked-picked-items:
+  - ALL
+
+tracked-used-items:
+  - ENDER_PEARL        # Эндер перлы
+  - BONE_MEAL          # Костная мука
+  - FIRE_CHARGE        # Огненный заряд
+  - MAP                # Чистая карта
+  - FIREWORK_ROCKET    # Фейерверк
+  - FLINT_AND_STEEL    # Огниво
+  - NAME_TAG           # Бирка
+  - BELL               # Колокол
+  - COMPASS            # Компас (у магнетита)
+  - GLOWSTONE          # Светокамень (для якоря)
+  - EXPERIENCE_BOTTLE  # Пузырек опыта
+  - END_CRYSTAL        # Кристалл Энда
+  - CAMPFIRE_ON        # Поджог костра
+  - EXTINGUISHED_CAMPFIRE # Тушение костра
+  - POT # Предметы вставленные в горшок
+  - FOOD # Съеденная еда
+  - ARMOR_STAND # Надетые вещи
