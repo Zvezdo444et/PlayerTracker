@@ -4,10 +4,20 @@ main: zvezdo4et.playertracker.PlayerTracker
 api-version: '1.16'
 commands:
   tracker:
-    description: Перезагрузка плагина
-    usage: /tracker reload
-    permission: playertracker.admin
+    description: Основная команда для статистики и управления плагином.
+    usage: /tracker <stats|reload>
   invhist:
-    description: Просмотр истории инвентарей игрока
+    description: Просмотр истории инвентарей игрока.
     usage: /invhist <nickname>
     permission: playertracker.invhist.moder
+
+permissions:
+  playertracker.admin:
+    description: Позволяет перезагружать плагин (/tracker reload).
+    default: op
+  playertracker.stats:
+    description: Позволяет просматривать статистику (/tracker stats).
+    default: true
+  playertracker.invhist.moder:
+    description: Позволяет просматривать историю инвентарей.
+    default: op

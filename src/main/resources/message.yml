@@ -6,7 +6,7 @@ error-write-log: "Ошибка при записи в файл лога игро
 error-save-inventory: "Ошибка сохранения данных инвентаря игрока {player}: {error}"
 plugin-reload: "&a[&ePlayerTracker&a] Конфигурация успешно перезагружена!"
 dont-have-permission: "&cУ вас нет прав на это!"
-using-tracker-cmd: "&a[&ePlayerTracker&a] &6Использование: &e/tracker reload"
+using-tracker-cmd: "&a[&ePlayerTracker&a] &6Использование: &e/tracker [reload/stats]"
 using-invhist-cmd: "&a[&ePlayerTracker&a] &6Использование: &e/invhist <nickname>"
 inventory-not-found: "&cДанные игрока {player} не найдены."
 inventory-empty: "&cУ игрока {player} нет сохраненных инвентарей."
@@ -20,3 +20,27 @@ inventory-dates-lore:
   - "&7▶ &fНажмите, чтобы просмотреть инвентарь"
 console-reloaded-msg: "Конфигурация успешно перезагружена!"
 console-start-msg: "Плагин успешно запущен!"
+
+######################################################
+#                                                    #
+#                                                    #
+#                                                    #
+#                  Stats messages                    #
+#                                                    #
+#                                                    #
+#                                                    #
+######################################################
+
+using-tracker-stats-cmd: "&cИспользование: &e/tracker stats &3<игрок> &e<категория> [ключ/all]"
+error-load-offline-player: "Ошибка при загрузке оффлайн статистики для: {player} {error}"
+player-not-found-stats: "&cИгрок &e{player} &cне найден в базе данных."
+data-for-category-not-found-stats: "&cДанные по этой категории не найдены: &e{category}&c."
+key-not-found-in-category-stats: "&cКлюч '&e{key} &c' не найден в категории '&e{category}&c'."
+output-death-stats: "&6Смерти &e{player}&7: &f{stats}"
+output-kills-stats: "&6Игрок &e{player} &6убил&7:&f{stats} &6игроков"
+output-statistics-for-category-stats: "&8--- &6Статистика: &e{category} &8---"
+output-data-for-category-stats: " &7• &e{key}&7: &f{value}"
+output-data-for-total-category-stats: "&8>> &6Всего в категории &e{category}&7: &f{value}"
+output-category-key-stats: "&6{category} &e{key}&7: &f{value}"
+
+

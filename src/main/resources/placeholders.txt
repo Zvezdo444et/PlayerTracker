@@ -1,0 +1,44 @@
+%tracker_balance_any% — Вывод текущего баланса игрока (округлен до 2 знаков, например: 1500.50).
+
+%tracker_deaths_total% — Общее количество смертей игрока.
+
+%tracker_kills_total% — Общее количество убитых игроков (PvP).
+
+%tracker_time_raw% — Время в игре в секундах (удобно для плагинов топов и сортировки).
+
+%tracker_time_total% — Время в игре в красивом формате (например: 2д. 5ч. 30м.).
+
+%tracker_mobs_all% — Всего убито мобов (всех видов).
+
+%tracker_blocks_all% — Всего сломано блоков.
+
+%tracker_placed_all% — Всего поставлено блоков.
+
+%tracker_crafts_all% — Всего скрафчено предметов.
+
+%tracker_used_all% — Всего использовано предметов.
+
+%tracker_picked_all% — Всего поднято предметов.
+
+%tracker_food_all% — Всего съедено еды.
+
+%tracker_pots_all% — Всего разбито горшков.
+
+%tracker_farmlands_all% — Всего вспахано грядок.
+
+%tracker_planted_all% — Всего посажено растений.
+
+%tracker_mobs_ZOMBIE% — Сколько именно зомби убил игрок.
+
+%tracker_blocks_DIAMOND_ORE% — Сколько алмазной руды добыто.
+
+%tracker_food_APPLE% — Сколько яблок съедено.
+
+%tracker_crafts_DIAMOND_SWORD% — Сколько алмазных мечей создано.
+
+%tracker_potions_<тип>@<эффекты>% — Статистика выпитых зелий с конкретными эффектами.
+
+%tracker_broken_items_<материал>@<зачарования>% — Сколько раз был сломан предмет с определенными чарами.
+
+%tracker_<категория>_<ключ/all]%:
+mobs, blocks, placed, crafts, used, picked, food, armorstand, pots, potions, broken_items, farmlands, grasspaths, planted.

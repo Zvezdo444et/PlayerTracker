@@ -22,15 +22,18 @@ import java.util.List;
 public class PlayerActionListener implements Listener {
     private final PlayerTracker plugin;
     private final org.bukkit.NamespacedKey dateKey;
+
     public PlayerActionListener(PlayerTracker plugin) {
         this.plugin = plugin;
         this.dateKey = new org.bukkit.NamespacedKey(plugin, "inventory_date");
+
     }
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent e) {
         boolean isEnabled = plugin.getConfig().getBoolean("enable-join-logs", true);
         boolean isEnabled2 = plugin.getConfig().getBoolean("enable-save-inventory", true);
+
         if (isEnabled) {
             String name = e.getPlayer().getName();
             String ip = e.getPlayer().getAddress().getAddress().getHostAddress();
@@ -39,15 +42,17 @@ public class PlayerActionListener implements Listener {
         if (isEnabled2) {
             plugin.getLogManager().logSaveInventory(e.getPlayer());
         }
+
     }
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent e) {
         boolean isEnabled = plugin.getConfig().getBoolean("enable-quit-logs", true);
-        if (!isEnabled) return;
-        String name = e.getPlayer().getName();
-        String ip = e.getPlayer().getAddress().getAddress().getHostAddress();
-        plugin.getLogManager().logQuit(name, ip);
+        if (isEnabled) {
+            String name = e.getPlayer().getName();
+            String ip = e.getPlayer().getAddress().getAddress().getHostAddress();
+            plugin.getLogManager().logQuit(name, ip);
+        }
     }
 
     @EventHandler
@@ -63,7 +68,6 @@ public class PlayerActionListener implements Listener {
         }
 
 
-        // Реализация ignore
         java.util.List<String> ignored = plugin.getConfig().getStringList("ignore-commands");
         for (String ignoredCmd : ignored) {
             if (command.equalsIgnoreCase(ignoredCmd)) {
@@ -80,18 +84,18 @@ public class PlayerActionListener implements Listener {
         if (!isEnabled) return;
         String name = e.getPlayer().getName();
         Location from = e.getFrom();
-        String worldFrom = from.getWorld().toString();
+        String worldFrom = from.getWorld().getName();
         String xFrom = String.valueOf(from.getX());
         String yFrom =  String.valueOf(from.getY());
         String zFrom =  String.valueOf(from.getZ());
         Location to = e.getTo();
-        String worldTo = String.valueOf(to.getWorld());
+        if (to == null || to.getWorld() == null) return;
+        String worldTo = to.getWorld().getName();
         String xTo = String.valueOf(to.getX());
         String yTo = String.valueOf(to.getY());
         String zTo = String.valueOf(to.getZ());
         PlayerTeleportEvent.TeleportCause cause = e.getCause();
 
-        // Реализация ignore
         List<String> ignored = plugin.getConfig().getStringList("ignore-teleport-cause");
         for (String ignoredTp : ignored) {
             if (cause.toString().equalsIgnoreCase(ignoredTp)) {
@@ -125,19 +129,16 @@ public class PlayerActionListener implements Listener {
         int currentPage = holder.getPage();
         int slot = e.getRawSlot();
 
-        // Клик по стрелке ВПЕРЕД
         if (slot == 53 && e.getCurrentItem().getType() == Material.ARROW) {
             plugin.getCommandManager().openHistoryGUI(admin, targetName, currentPage + 1);
             return;
         }
 
-        // Клик по стрелке НАЗАД
         if (slot == 45 && e.getCurrentItem().getType() == Material.ARROW) {
             plugin.getCommandManager().openHistoryGUI(admin, targetName, currentPage - 1);
             return;
         }
 
-        // Клик по Эндер-сундуку
         if (clicked.getType() == Material.ENDER_CHEST && clicked.hasItemMeta()) {
             String date = clicked.getItemMeta().getPersistentDataContainer().get(dateKey, org.bukkit.persistence.PersistentDataType.STRING);
             if (date != null) {
