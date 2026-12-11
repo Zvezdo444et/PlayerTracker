@@ -1,6 +1,7 @@
 package zvezdo4et.playertracker.storage;
 
 import org.bukkit.configuration.ConfigurationSection;
+import zvezdo4et.playertracker.PlayerTracker;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -47,7 +48,7 @@ public class Database {
 
             setupTables();
         } catch (Exception e) {
-            e.printStackTrace();
+            PlayerTracker.getInstance().getLogger().severe("Failed to connect to database: " + e.getMessage());
         }
     }
 
@@ -81,12 +82,12 @@ public class Database {
                     "amount INTEGER DEFAULT 1, " +
                     "PRIMARY KEY (name, item_type, effects))");
         } catch (SQLException e) {
-            e.printStackTrace();
+            PlayerTracker.getInstance().getLogger().severe("Failed to create database tables: " + e.getMessage());
         }
     }
 
     public void close() {
-        try { if (connection != null) connection.close(); } catch (SQLException e) { e.printStackTrace(); }
+        try { if (connection != null) connection.close(); } catch (SQLException e) { PlayerTracker.getInstance().getLogger().warning("Failed to close database connection: " + e.getMessage()); }
     }
 
     public Connection getConnection() { return connection; }

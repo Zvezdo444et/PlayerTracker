@@ -35,7 +35,10 @@ public final class PlayerTracker extends JavaPlugin {
         saveDefaultConfig();
         getConfig().options().copyDefaults(true);
         saveResource("message.yml", false);
-        saveResource("placeholders.txt", false);
+        saveResource("message_en.yml", false);
+        if (getResource("placeholders.txt") != null) {
+            saveResource("placeholders.txt", false);
+        }
         reloadMessages();
 
         database = new Database(getDataFolder(), getConfig().getConfigurationSection("database"));
@@ -107,10 +110,12 @@ public final class PlayerTracker extends JavaPlugin {
     public CommandManager getCommandManager() { return commandManager; }
 
     public void reloadMessages() {
-        File file = new File(getDataFolder(), "message.yml");
+        String lang = getConfig().getString("language", "ru");
+        String fileName = "en".equalsIgnoreCase(lang) ? "message_en.yml" : "message.yml";
+        File file = new File(getDataFolder(), fileName);
 
         if (!file.exists()) {
-            saveResource("message.yml", false);
+            saveResource(fileName, false);
         }
         this.messagesConfig = YamlConfiguration.loadConfiguration(file);
     }

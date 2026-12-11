@@ -38,7 +38,7 @@ public class StatsManager {
                 loadPlayerDetails(name, stats);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            plugin.getLogger().severe("Failed to load stats for " + name + ": " + e.getMessage());
         }
         activeStats.put(name, stats);
     }
@@ -108,7 +108,7 @@ public class StatsManager {
             savePotions(conn, stats);
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            plugin.getLogger().severe("Failed to save stats for " + name + ": " + e.getMessage());
         }
 
         if (removeFromMemory) activeStats.remove(name.toLowerCase());

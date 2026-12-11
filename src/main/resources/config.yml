@@ -1,3 +1,7 @@
+# Messages language: ru (message.yml) or en (message_en.yml)
+# Язык сообщений: ru (message.yml) или en (message_en.yml)
+language: "ru"
+
 ######################################################
 #                                                    #
 #                                                    #
